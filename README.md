@@ -16,7 +16,7 @@ python inspect_parts.py
 The script finds the single download folder beside it. You can also pass a folder and output path explicitly.
 
 ```powershell
-python inspect_parts.py --data ".\drive-download-20261208T132554Z-1-001" --output inspection_report.html
+python inspect_parts.py --data ".\Data" --output inspection_report.html
 ```
 
 ## How the inspection works
