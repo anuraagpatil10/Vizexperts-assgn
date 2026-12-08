@@ -40,9 +40,9 @@ python inspect_parts.py --data ".\drive-download-20261208T132554Z-1-001" --outpu
 
 The table reports the five supplied photos. The thresholds were chosen after inspecting these images, and the examples were checked by visual review. An independent set of photos and removal cases would be needed to measure accuracy.
 
-## Challenges and how we handled them
+## Challenges and how they were handled them
 
-| Challenge | How we handled it |
+| Challenge | How they were handled it |
 | --- | --- |
 | CAD shading differs from real metal and room lighting | Use the CAD mask for geometry. Use real-photo evidence for presence, with a same-camera reference in Case 1 and a local plate comparison in TestCase2. |
 | Several stencils include stray pixels or only a thin visible sliver | Clean the mask before scoring, keep the coherent regions, and mark thin remnants **Uncertain**. Parts with zero stencil pixels are **Not visible**. |
@@ -50,11 +50,7 @@ The table reports the five supplied photos. The thresholds were chosen after ins
 | A fastener can move, rotate, or look different and still be present | First compare the footprint with its reference. If it changes substantially, check whether the edge detail disappeared, stayed comparable, or falls between those cases. |
 | TestCase2 has empty holes and no complete photo of that view | Compare each head site with the adjacent plate and use both brightness and edge evidence. Apply that check only to the front-facing M8 bolts. |
 
-## How to present it
 
-Start with `BG_00_TestImage.png`. Select either red row and show the CAD shape and the matching empty site. Switch to `BG_00_TestImage2.png` to show that visible hardware can still pass the presence check after a change in appearance. Then show `BG_00_TestImage3.png` to explain why the washer and edited head got different statuses. Finish with TestCase2 and point out the two empty holes above the two installed bolts.
-
-The sample is scoped to the supplied, already aligned views. The thresholds describe these images, and general use would require controlled capture, alignment checks, and validation on labeled examples. A **Present** result is a presence judgment for that region. The sample performs no dimensional or position measurement.
 
 ## Code map
 
